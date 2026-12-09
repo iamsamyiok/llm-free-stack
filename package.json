@@ -1,0 +1,35 @@
+{
+  "name": "llm-free-stack",
+  "version": "0.1.0",
+  "description": "One-line install full stack for free-tier LLM agents: multi-provider failover + quota budget (llm-resilience) + adaptive context compaction (llm-compactor), pre-bridged",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": ["dist/"],
+  "engines": { "node": ">=18.0.0" },
+  "keywords": ["llm", "agent", "free-tier", "resilience", "fallback", "context-compression", "compaction", "circuit-breaker", "rate-limit", "openai", "chat-completions", "multi-provider"],
+  "author": "iamsamyiok",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/iamsamyiok/llm-free-stack" },
+  "scripts": {
+    "build": "tsc --project tsconfig.json && tsc --project tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json', JSON.stringify({type:'commonjs'}))\"",
+    "test": "node tests/smoke.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "llm-resilience": "^0.1.1",
+    "llm-compactor": "^0.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^20.0.0"
+  }
+}
